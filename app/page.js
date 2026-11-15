@@ -1,44 +1,36 @@
-"use client";
+import Confete from "./confete";
 
-import { useEffect, useState } from "react";
+async function buscarTotalDeConteudos() {
+  try {
+    const resposta = await fetch(
+      "https://www.tabnews.com.br/api/v1/contents?per_page=1&strategy=new",
+      { next: { revalidate: 60 }, signal: AbortSignal.timeout(3000) },
+    );
+    const total = Number(resposta.headers.get("x-pagination-total-rows"));
+    return resposta.ok && total ? total : null;
+  } catch {
+    return null;
+  }
+}
 
-const INTERVALO_MS = 500;
-
-const fontes = [
-  "Arial, Helvetica, sans-serif",
-  "Georgia, serif",
-  "'Courier New', Courier, monospace",
-  "Impact, 'Arial Black', sans-serif",
-  "'Brush Script MT', cursive",
-  "'Trebuchet MS', Verdana, sans-serif",
-];
-
-const cores = [
-  "#ff6b6b",
-  "#ffd93d",
-  "#6bcb77",
-  "#4d96ff",
-  "#c77dff",
-  "#ff9f1c",
-  "#2ec4b6",
-];
-
-export default function Home() {
-  const [indice, setIndice] = useState(0);
-
-  useEffect(() => {
-    const id = setInterval(() => setIndice((i) => i + 1), INTERVALO_MS);
-    return () => clearInterval(id);
-  }, []);
+export default async function Home() {
+  const total = await buscarTotalDeConteudos();
 
   return (
-    <h1
-      style={{
-        fontFamily: fontes[indice % fontes.length],
-        color: cores[indice % cores.length],
-      }}
-    >
-      Pedro Paulo
-    </h1>
+    <main>
+      <Confete />
+      <h1>Em Construção</h1>
+      <p>
+        Estamos neste exato momento reconstruindo o TabNews, um lugar na
+        internet para quem trabalha com tecnologia e precisa consumir conteúdos
+        com valor concreto.
+      </p>
+      {total && (
+        <p className="total">
+          {total.toLocaleString("pt-BR")} conteúdos publicados no TabNews
+        </p>
+      )}
+      <a href="https://www.tabnews.com.br">Acesse o TabNews oficial</a>
+    </main>
   );
 }
