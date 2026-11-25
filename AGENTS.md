@@ -8,13 +8,17 @@ O TabNews é um site de conteúdos para a comunidade de tecnologia e programaç�
 
 - Next.js com App Router
 - React
-- JavaScript puro (sem TypeScript, Tailwind ou ESLint)
+- JavaScript puro (sem TypeScript ou Tailwind)
+- ESLint com `eslint-config-next` (core-web-vitals)
+- Prettier (configuração padrão) para formatação
 
 ## Comandos
 
 - `npm run dev`: servidor de desenvolvimento
 - `npm run build`: build de produção
 - `npm start`: serve o build de produção
+- `npm run lint`: verifica o código com o ESLint
+- `npm run format`: formata o código com o Prettier (`npm run format:check` só verifica)
 
 ## Convenções
 
