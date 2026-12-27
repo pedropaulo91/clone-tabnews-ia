@@ -14,10 +14,12 @@ O TabNews é um site de conteúdos para a comunidade de tecnologia e programaç�
 
 ## Comandos
 
-- `npm run dev`: servidor de desenvolvimento
+- `npm run dev`: sobe o banco e o servidor de desenvolvimento
 - `npm run build`: build de produção
 - `npm start`: serve o build de produção
-- `npm test`: faz o build, sobe o servidor, roda os testes com o Vitest e desliga o servidor
+- `npm test`: sobe o banco, faz o build, sobe o servidor, roda os testes com o Vitest e desliga o servidor
+- `npm run services:up`: sobe o Postgres local no Docker (credenciais em `.env.development`)
+- `npm run services:down`: derruba o Postgres local
 - `npm run lint`: verifica o código com o ESLint
 - `npm run format`: formata o código com o Prettier (`npm run format:check` só verifica)
 
@@ -25,3 +27,4 @@ O TabNews é um site de conteúdos para a comunidade de tecnologia e programaç�
 
 - Manter o código o mais simples e mínimo possível, seguindo as convenções modernas do Next.js.
 - Textos e nomes de variáveis em português (pt-BR).
+- Toda rota precisa de um teste E2E, que acessa o servidor e o banco de dados de verdade (sem mocks).

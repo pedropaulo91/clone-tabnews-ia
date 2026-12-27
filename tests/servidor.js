@@ -3,6 +3,8 @@ import { spawn } from "node:child_process";
 const endereco = "http://localhost:3000";
 
 export default async function iniciarServidor() {
+  process.loadEnvFile(".env.development");
+
   const servidor = spawn("node_modules/.bin/next", ["start", "-p", "3000"], {
     stdio: "inherit",
   });
