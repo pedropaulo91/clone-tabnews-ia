@@ -28,3 +28,5 @@ O TabNews é um site de conteúdos para a comunidade de tecnologia e programaç�
 - Manter o código o mais simples e mínimo possível, seguindo as convenções modernas do Next.js.
 - Textos e nomes de variáveis em português (pt-BR).
 - Toda rota precisa de um teste E2E, que acessa o servidor e o banco de dados de verdade (sem mocks).
+- Seguir o GitHub Flow: criar uma branch a partir da `main` atualizada (`git pull`), abrir um PR e fazer o merge na `main`. Nunca commitar direto na `main`.
+- Depois do merge, apagar a branch local e a remota.
